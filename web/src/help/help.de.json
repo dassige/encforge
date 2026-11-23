@@ -698,6 +698,7 @@
         "1. Klicken Sie auf **Qualität prüfen**. Jedes darin liegende Video, Unterordner eingeschlossen, wird mit ffprobe gelesen (nur die Dateiköpfe, es geht also schnell; es läuft mit der CPU-Priorität aus [Encodierung](#settings.encoding)).",
         "1. Die Ergebnisse listen die Dateien auf, die **Auffällig** sind. Klicken Sie auf die Chips, um eine Art von Problem zu sehen, oder auf **Alle**.",
         "Was als Problem gilt, legen Sie in den [Einstellungen → Qualitätsprüfung](#settings.quality) fest. Das Ändern eines Kriteriums aktualisiert die Ergebnisse sofort, ohne erneut zu prüfen.",
+        "Klicken Sie auf eine Datei, um sie auszuwählen; Strg-Klick fügt eine hinzu oder entfernt sie, Umschalt-Klick wählt einen Bereich, und das Kästchen oben wählt alle aufgelisteten Dateien.",
         "- **Zur Warteschlange hinzufügen** konvertiert die ausgewählten Dateien mit der gewählten Voreinstellung (nur Dateien in einem Quellordner).",
         "- **CSV exportieren** lädt die ausgewählten Dateien (oder alle aufgelisteten) als Tabelle herunter.",
         "- **Erneut prüfen** liest die ausgewählten Dateien noch einmal, nachdem Sie sie korrigiert oder ersetzt haben, und aktualisiert ihre Ergebnisse. Eine im selben Ordner in ein anderes Format konvertierte Datei (film.avi jetzt film.mkv) tritt an die Stelle der alten; andere Dateien, die es nicht mehr gibt, verschwinden aus der Liste. Neue Dateien findet nur eine neue Prüfung.",

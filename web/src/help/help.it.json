@@ -698,6 +698,7 @@
         "1. Premi **Controlla la qualità**. Ogni video al suo interno, sottocartelle comprese, viene letto con ffprobe (solo le intestazioni dei file, quindi è rapido; gira con la priorità CPU di [Codifica](#settings.encoding)).",
         "1. I risultati elencano i file **Da controllare**. Fai clic sui chip per vedere un solo tipo di problema, oppure su **Tutti**.",
         "Cosa conta come problema si imposta in [Impostazioni → Controllo qualità](#settings.quality). Cambiando un criterio i risultati si aggiornano subito, senza ricontrollare.",
+        "Fai clic su un file per selezionarlo; Ctrl-clic ne aggiunge o ne toglie uno, Maiusc-clic seleziona un intervallo e la casella in alto seleziona tutti i file elencati.",
         "- **Aggiungi alla coda** converte i file selezionati con la preimpostazione scelta (solo i file in una cartella sorgenti).",
         "- **Esporta CSV** scarica i file selezionati (o tutti quelli elencati) come foglio di calcolo.",
         "- **Ricontrolla** legge di nuovo i file selezionati, dopo che li hai sistemati o sostituiti, e ne aggiorna i risultati. Un file convertito in un altro formato nella stessa cartella (film.avi ora film.mkv) prende il posto di quello vecchio; gli altri file che non esistono più escono dall’elenco. I file nuovi si trovano solo con un nuovo controllo.",

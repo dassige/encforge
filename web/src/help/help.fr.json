@@ -698,6 +698,7 @@
         "1. Appuyez sur **Contrôler la qualité**. Chaque vidéo qu'ils contiennent, sous-dossiers compris, est lue avec ffprobe (seulement les en-têtes de fichier, donc c'est rapide ; cela s'exécute avec la priorité CPU définie dans [Encodage](#settings.encoding)).",
         "1. Les résultats listent les fichiers **À revoir**. Cliquez sur les pastilles pour voir un seul type de problème, ou sur **Tous**.",
         "Ce qui compte comme un problème se règle dans [Paramètres → Contrôle de qualité](#settings.quality). Changer un critère met les résultats à jour immédiatement, sans nouveau contrôle.",
+        "Cliquez sur un fichier pour le sélectionner ; Ctrl-clic en ajoute ou en retire un, Maj-clic sélectionne une plage, et la case en haut sélectionne tous les fichiers listés.",
         "- **Ajouter à la file** convertit les fichiers sélectionnés avec le préréglage choisi (uniquement les fichiers d'un dossier de sources).",
         "- **Exporter en CSV** télécharge les fichiers sélectionnés (ou tous ceux listés) sous forme de tableur.",
         "- **Revérifier** relit les fichiers sélectionnés, après que vous les avez corrigés ou remplacés, et met à jour leurs résultats. Un fichier converti dans un autre format dans le même dossier (film.avi devenu film.mkv) prend la place de l'ancien ; les autres fichiers qui n'existent plus sortent de la liste. Les nouveaux fichiers ne sont trouvés que par une nouvelle vérification.",

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.3.13] - 2026/11/23
+
+- feat: Update help documentation and enhance QualityView with Shift-click selection
+
 ## [4.3.12] - 2026/11/21
 
 - feat: Move or delete converted files from the queue

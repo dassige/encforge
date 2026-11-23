@@ -698,6 +698,7 @@
         "1. Press **Check quality**. Every video inside, sub-folders included, is read with ffprobe (only the file headers, so it is quick; it runs at the CPU priority from [Encoding](#settings.encoding)).",
         "1. The results list the files that **Need attention**. Click the chips to see one kind of problem, or **All**.",
         "What counts as a problem is set in [Settings → Quality check](#settings.quality). Changing a criterion updates the results straight away, without checking again.",
+        "Click a file to select it; Ctrl-click adds or removes one, Shift-click selects a range, and the checkbox at the top selects every file listed.",
         "- **Add to queue** converts the selected files with the chosen preset (only files in a sources folder).",
         "- **Export CSV** downloads the selected files (or all those listed) as a spreadsheet.",
         "- **Re-check** reads the selected files again, after you fixed or replaced them, and updates their results. A file converted to another format in the same folder (film.avi now film.mkv) takes the old one's place; other files that no longer exist leave the list. New files are only found by a new check.",

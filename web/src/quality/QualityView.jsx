@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePaneSwitch } from '../components/PaneSwitch.jsx';
 import { ArrowDown, ArrowUp, Download, Gauge, ListPlus, RefreshCw, Square, Trash2 } from 'lucide-react';
 import { api } from '../api.js';
@@ -75,6 +75,8 @@ export function QualityView({ settings, scans, tick, changeTick, run, onError, o
   const [sort, setSort] = useRememberedSort('qualityResults', SORT_KEYS);
   const [selected, setSelected] = useState(() => new Set());
   const [shown, setShown] = useState(PAGE);
+  // The row a Shift-click range starts from.
+  const anchor = useRef(null);
   const roots = browserRoots(settings, 'any');
 
   const effectiveId = scanId ?? scans[0]?.id ?? null;
@@ -108,6 +110,7 @@ export function QualityView({ settings, scans, tick, changeTick, run, onError, o
   }, [running, load]);
   useEffect(() => {
     setSelected(new Set());
+    anchor.current = null;
     setShown(PAGE);
   }, [effectiveId, filter, search]);
 
@@ -161,12 +164,39 @@ export function QualityView({ settings, scans, tick, changeTick, run, onError, o
   const queueable = selectedRows.filter((f) => f.inSource);
   const allTicked = rows.length > 0 && rows.every((f) => selected.has(f.path));
 
-  const toggle = (p) => setSelected((s) => {
-    const n = new Set(s);
-    if (n.has(p)) n.delete(p);
+  /** The listed rows from the anchor to this one, or null without an anchor in the list. */
+  function range(p) {
+    const a = rows.findIndex((f) => f.path === anchor.current);
+    const b = rows.findIndex((f) => f.path === p);
+    if (a < 0 || b < 0) return null;
+    return rows.slice(Math.min(a, b), Math.max(a, b) + 1).map((f) => f.path);
+  }
+
+  /** Checkbox: ticks or unticks one file; Shift ticks the range from the last one clicked. */
+  function toggle(e, p) {
+    const span = e.shiftKey ? range(p) : null;
+    setSelected((s) => {
+      const n = new Set(s);
+      if (span) span.forEach((x) => n.add(x));
+      else if (n.has(p)) n.delete(p);
+      else n.add(p);
+      return n;
+    });
+    anchor.current = p;
+  }
+
+  /** A click on a row selects only it; Ctrl/Cmd-click adds or removes it, Shift-click selects a range. */
+  function onRowClick(e, p) {
+    const add = e.ctrlKey || e.metaKey;
+    const span = e.shiftKey ? range(p) : null;
+    const n = new Set(add ? selected : []);
+    if (span) span.forEach((x) => n.add(x));
+    else if (add && n.has(p)) n.delete(p);
     else n.add(p);
-    return n;
-  });
+    // Shift-click keeps the anchor, so the range can be changed with another Shift-click.
+    if (!span) anchor.current = p;
+    setSelected(n);
+  }
 
   function exportCsv() {
     downloadCsv(`quality-check-${meta?.id ?? ''}.csv`, csv(selectedRows.length ? selectedRows : rows, roots));
@@ -327,9 +357,15 @@ export function QualityView({ settings, scans, tick, changeTick, run, onError, o
                     {rows.slice(0, shown).map((f) => {
                       const root = rootOf(f.path);
                       return (
-                        <tr key={f.path} className={selected.has(f.path) ? 'ticked' : ''} onClick={() => toggle(f.path)}>
+                        <tr
+                          key={f.path}
+                          className={selected.has(f.path) ? 'ticked' : ''}
+                          onClick={(e) => onRowClick(e, f.path)}
+                          // Shift-click would otherwise select the text between the two rows.
+                          onMouseDown={(e) => { if (e.shiftKey) e.preventDefault(); }}
+                        >
                           <td>
-                            <input type="checkbox" checked={selected.has(f.path)} onChange={() => toggle(f.path)} onClick={(e) => e.stopPropagation()} aria-label={t('quality.selectFile', { name: fileName(f.path) })} />
+                            <input type="checkbox" checked={selected.has(f.path)} readOnly onClick={(e) => { e.stopPropagation(); toggle(e, f.path); }} aria-label={t('quality.selectFile', { name: fileName(f.path) })} />
                           </td>
                           <td className="names">
                             <div className="q-name" title={f.path}>

@@ -698,6 +698,7 @@
         "1. Pulse **Comprobar calidad**. Cada video del interior, subcarpetas incluidas, se lee con ffprobe (solo las cabeceras de los archivos, así que es rápido; se ejecuta con la prioridad de CPU de [Codificación](#settings.encoding)).",
         "1. Los resultados listan los archivos que **Requieren atención**. Haga clic en las etiquetas para ver un tipo de problema, o en **Todos**.",
         "Lo que cuenta como problema se define en [Ajustes → Control de calidad](#settings.quality). Al cambiar un criterio, los resultados se actualizan al instante, sin volver a comprobar.",
+        "Haga clic en un archivo para seleccionarlo; Ctrl-clic añade o quita uno, Mayús-clic selecciona un rango y la casilla de arriba selecciona todos los archivos de la lista.",
         "- **Añadir a la cola** convierte los archivos seleccionados con el preajuste elegido (solo los archivos de una carpeta de origen).",
         "- **Exportar CSV** descarga los archivos seleccionados (o todos los de la lista) como una hoja de cálculo.",
         "- **Volver a comprobar** lee de nuevo los archivos seleccionados, después de corregirlos o sustituirlos, y actualiza sus resultados. Un archivo convertido a otro formato en la misma carpeta (film.avi ahora film.mkv) ocupa el lugar del antiguo; los demás archivos que ya no existen salen de la lista. Los archivos nuevos solo los encuentra una nueva comprobación.",
