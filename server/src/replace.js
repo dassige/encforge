@@ -102,7 +102,7 @@ export class Replacer {
   // ---------------------------------------------------------------- in the background
 
   /**
-   * The list: { running, stopping, startedAt, finishedAt, items: [{ id, name, backup, keepConverted, status, error, code }],
+   * The list: { running, stopping, startedAt, finishedAt, items: [{ id, name, backup, keepConverted, ignoreCheck, status, error, code }],
    * current: { id, step, done, total } | null }. status: waiting | replacing | done | failed | skipped.
    * null when there is none (never started, or cleared).
    */
@@ -121,8 +121,9 @@ export class Replacer {
    * Adds jobs to the list and starts working through it, one at a time, in the background (it
    * goes on with no browser open). A job already waiting or being replaced is not added twice.
    * Jobs that turn out not to be replaceable fail one by one, with the reason.
+   * ignoreCheck: also replace originals whose converted file failed the check after conversion.
    */
-  add(ids, { backup = false, keepConverted = false } = {}) {
+  add(ids, { backup = false, keepConverted = false, ignoreCheck = false } = {}) {
     if (!Array.isArray(ids) || !ids.length) throw badRequest('Choose the jobs whose originals to replace');
     if (backup === true && !this.settings.get('replaceBackupFolder')) {
       throw badRequest('Choose a folder for the originals first (Settings → Quality check)', 'noBackupFolder');
@@ -136,7 +137,14 @@ export class Replacer {
       if (pending.has(job.id)) continue;
       pending.add(job.id);
       this.batch.items.push({
-        id: job.id, name: path.basename(job.sourcePath), backup: backup === true, keepConverted: keepConverted === true, status: 'waiting', error: null, code: null,
+        id: job.id,
+        name: path.basename(job.sourcePath),
+        backup: backup === true,
+        keepConverted: keepConverted === true,
+        ignoreCheck: ignoreCheck === true,
+        status: 'waiting',
+        error: null,
+        code: null,
       });
     }
     this.emit();
@@ -177,6 +185,7 @@ export class Replacer {
           await this.replace(item.id, {
             backup: item.backup,
             keepConverted: item.keepConverted,
+            ignoreCheck: item.ignoreCheck,
             onProgress: (p) => {
               b.current = { id: item.id, ...p };
               if (p.done === 0 || Date.now() - this.lastProgress >= this.progressEvery) this.emit();
@@ -225,13 +234,17 @@ export class Replacer {
     }
   }
 
-  /** Why this job's original cannot be replaced now, or null. */
-  async problem(job) {
+  /**
+   * Why this job's original cannot be replaced now, or null. ignoreCheck: a failed check after
+   * conversion does not stop it (the user looked and chose to: an audio track a few seconds
+   * short, say); everything else still does.
+   */
+  async problem(job, { ignoreCheck = false } = {}) {
     if (job.origin !== REPLACE_ORIGIN) return { code: 'notQuality', reason: 'Only jobs added from the quality check replace their original' };
     if (job.replaced) return { code: 'alreadyReplaced', reason: 'The original was already replaced' };
     if (job.status !== 'done') return { code: 'notDone', reason: 'The job is not converted (yet)' };
     if (job.verifyStatus === 'running') return { code: 'checking', reason: 'The converted file is being checked; wait for the check' };
-    if (job.verifyStatus === 'error') return { code: 'checkFailed', reason: 'The check after conversion failed: fix that (or check again) first' };
+    if (job.verifyStatus === 'error' && !ignoreCheck) return { code: 'checkFailed', reason: 'The check after conversion failed: fix that (or check again) first' };
     if (!(await exists(job.outputPath))) return { code: 'noOutput', reason: `The converted file is gone: ${job.outputPath}` };
     // Set in index.js: the converted file may be waiting to be moved from the queue.
     if (this.mover?.isMoving(job.outputPath)) return { code: 'moving', reason: 'The converted file is being moved; wait for the move' };
@@ -255,19 +268,20 @@ export class Replacer {
    * onProgress({ step, done, total }) while files are copied: step 'converted' (the converted file
    * to the original's folder) or 'original' (the original to the originals folder), in bytes.
    * keepConverted: copy the converted file instead of moving it (it stays in the target folder).
+   * ignoreCheck: replace it even though the check after conversion failed (`replaced.checkFailed`).
    * Returns the updated job; its `replaced` says what happened.
    */
-  async replace(id, { backup = false, keepConverted = false, onProgress = null } = {}) {
+  async replace(id, { backup = false, keepConverted = false, ignoreCheck = false, onProgress = null } = {}) {
     if (this.busy.has(id)) throw conflict('This original is being replaced already');
     this.busy.add(id);
     try {
-      return await this.run(this.queue.get(id), backup === true, onProgress, keepConverted === true);
+      return await this.run(this.queue.get(id), backup === true, onProgress, keepConverted === true, ignoreCheck === true);
     } finally {
       this.busy.delete(id);
     }
   }
 
-  async run(job, backup, onProgress = null, keepConverted = false) {
+  async run(job, backup, onProgress = null, keepConverted = false, ignoreCheck = false) {
     const sizeOf = (p) => fs.stat(p).then((s) => s.size, () => null);
     const progress = async (step, file) => {
       if (!onProgress) return null;
@@ -275,7 +289,7 @@ export class Replacer {
       onProgress({ step, done: 0, total });
       return (done) => onProgress({ step, done, total });
     };
-    const problem = await this.problem(job);
+    const problem = await this.problem(job, { ignoreCheck });
     if (problem) throw new HttpError(409, problem.reason, problem.code);
     const folder = this.settings.get('replaceBackupFolder');
     if (backup && !folder) throw badRequest('Choose a folder for the originals first (Settings → Quality check)', 'noBackupFolder');
@@ -347,9 +361,11 @@ export class Replacer {
     }
 
     const replaced = { at: Date.now(), original, converted, path: dest, backup: backupPath, keptConverted: keepConverted, subtitles, warnings };
+    // Replaced although the check after conversion failed: said in the job's details.
+    if (job.verifyStatus === 'error') replaced.checkFailed = true;
     // The job's output: the converted file where it now is (the target folder's copy when it was kept).
     this.db.prepare('UPDATE jobs SET replaced = ?, output_path = ? WHERE id = ?').run(JSON.stringify(replaced), keepConverted ? converted : dest, job.id);
-    this.log?.info(`Job ${job.id}: replaced ${original} with ${dest}${keepConverted ? ' (a copy; the converted file stays)' : ''}${backupPath ? ` (original kept as ${backupPath})` : ''}`);
+    this.log?.info(`Job ${job.id}: replaced ${original} with ${dest}${keepConverted ? ' (a copy; the converted file stays)' : ''}${backupPath ? ` (original kept as ${backupPath})` : ''}${replaced.checkFailed ? ' although its check failed' : ''}`);
     this.queue.emitJob(job.id);
     this.events.emit('files');
     return this.queue.get(job.id);

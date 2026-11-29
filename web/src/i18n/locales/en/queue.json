@@ -75,6 +75,8 @@
   "retrySelectedDone_other": "Put {count} jobs back in the queue",
   "replaceAll": "Replace originals ({count})",
   "replaceAllTitle": "Replace the originals of the selected converted files",
+  "replaceAnyway": "Replace anyway ({count})",
+  "replaceAnywayTitle": "Replace the originals of the selected converted files whose check failed (after looking at what failed)",
   "moveOutputs": "Move ({count})",
   "moveOutputsTitle": "Move the converted files of the selected jobs to another folder (asks first); the jobs follow them",
   "moveOutputsTo_one": "Move {count} converted file to…",

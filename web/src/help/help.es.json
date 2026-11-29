@@ -1067,6 +1067,7 @@
         "- **Conservar el original**: se mueve a la carpeta para originales reemplazados elegida en [Ajustes → Comprobación de calidad](#settings.quality), con la misma ruta que tenía en su carpeta de origen. **Eliminar el original**: se pierde para siempre. Sin esa carpeta, los originales solo se pueden eliminar.",
         "- Los archivos de subtítulos copiados junto al archivo convertido van con él, con el nombre del original. Un archivo de subtítulos original con el mismo nombre va con el original; los demás se quedan.",
         "El reemplazo se rechaza si la [comprobación tras la conversión](#verify.overview) falló, si el original está en una carpeta de origen protegida o de nuevo en la cola, o si otro archivo ya tiene el nuevo nombre. Si un paso falla, los anteriores se deshacen.",
+        "Si la comprobación falló por algo que no importa (una pista de audio unos segundos más corta que el vídeo, por ejemplo), **Reemplazar de todos modos…** en los detalles del trabajo reemplaza el original igualmente; con varios seleccionados, **Reemplazar de todos modos** lo hace con los que fallaron la comprobación. Mire antes qué falló en **Comprobación**. Los detalles del trabajo indican después que se reemplazó aunque su comprobación falló.",
         "La carpeta para originales debe estar fuera de las carpetas de origen, para que las carpetas vigiladas y las comprobaciones no recojan los originales. Con Docker debe estar dentro de la carpeta multimedia montada."
       ],
       "see": [

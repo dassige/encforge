@@ -153,7 +153,13 @@ test('replace: refused when it is not safe', async () => {
   try {
     const code = async (id) => t.replacer.replace(id).then(() => 'replaced', (e) => e.errorCode ?? e.message);
     assert.equal(await code(await t.job({ source: path.join(t.src, 'a.avi'), output: path.join(t.out, 'a.mkv'), origin: null })), 'notQuality');
-    assert.equal(await code(await t.job({ source: path.join(t.src, 'b.avi'), output: path.join(t.out, 'b.mkv'), verify: 'error' })), 'checkFailed');
+    const b = await t.job({ source: path.join(t.src, 'b.avi'), output: path.join(t.out, 'b.mkv'), verify: 'error' });
+    assert.equal(await code(b), 'checkFailed');
+    // Replaced anyway when asked to (an audio track a few seconds short, say), and recorded.
+    const forced = await t.replacer.replace(b, { ignoreCheck: true });
+    assert.equal(await t.read(path.join(t.src, 'b.mkv')), 'converted');
+    assert.equal(forced.replaced.checkFailed, true);
+    assert.equal(await code(await t.job({ source: path.join(t.src, 'b2.avi'), output: path.join(t.out, 'b2.mkv'), verify: 'running' })), 'checking');
     assert.equal(await code(await t.job({ source: path.join(t.src, 'c.avi'), output: path.join(t.out, 'c.mkv'), status: 'failed' })), 'notDone');
     // Another file already has the new name.
     await fs.writeFile(path.join(t.src, 'd.mkv'), 'someone else');
@@ -167,6 +173,9 @@ test('replace: refused when it is not safe', async () => {
     const f = await t.job({ source: path.join(t.src, 'f.avi'), output: path.join(t.out, 'f.mkv') });
     t.settings.set('protectedRoots', [t.src]);
     assert.equal(await code(f), 'protected');
+    // Ignoring the check ignores nothing else.
+    const f2 = await t.job({ source: path.join(t.src, 'f2.avi'), output: path.join(t.out, 'f2.mkv'), verify: 'error' });
+    assert.equal(await t.replacer.replace(f2, { ignoreCheck: true }).then(() => 'replaced', (e) => e.errorCode), 'protected');
     t.settings.set('protectedRoots', []);
     // The converted file is gone.
     const g = await t.job({ source: path.join(t.src, 'g.avi'), output: path.join(t.out, 'g.mkv') });
@@ -259,6 +268,14 @@ test('replace in the background: one at a time, with progress, a failure does no
 
     t.replacer.clear();
     assert.equal(t.replacer.state(), null);
+    // Asked to ignore the check: the one that failed it is replaced too.
+    const again = t.replacer.add([b], { backup: true, ignoreCheck: true });
+    assert.equal(again.items[0].ignoreCheck, true);
+    const forced = await settled(t);
+    assert.deepEqual(forced.items.map((i) => i.status), ['done']);
+    assert.equal(await t.read(path.join(t.src, 'B.mkv')), 'converted');
+    assert.equal(t.queue.get(b).replaced.checkFailed, true);
+    t.replacer.clear();
     assert.throws(() => t.replacer.add([], {}), /Choose the jobs/);
   } finally {
     await t.done();

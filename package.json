@@ -1,12 +1,12 @@
 {
   "name": "encforge",
-  "version": "4.3.13",
+  "version": "4.3.14",
   "private": true,
   "license": "GPL-2.0-only",
   "description": "Project (global) version — managed by DGS AutoVersion",
   "scripts": {
     "release": "node scripts/release.cjs"
   },
-  "versionDate": "2026/11/23 15:32",
-  "git-parentCommit-ID": "330ab7f2f0af994989d23a8b1064e89fd0ced0fe"
+  "versionDate": "2026/11/29 14:45",
+  "git-parentCommit-ID": "dd969079f35136c32eae3f26154d3378f42d4083"
 }

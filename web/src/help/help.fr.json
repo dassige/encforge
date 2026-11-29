@@ -1067,6 +1067,7 @@
         "- **Conserver l’original** : il est déplacé dans le dossier des originaux remplacés choisi dans [Paramètres → Contrôle qualité](#settings.quality), sous le même chemin que dans son dossier source. **Supprimer l’original** : il disparaît définitivement. Sans ce dossier, les originaux ne peuvent qu’être supprimés.",
         "- Les fichiers de sous-titres copiés à côté du fichier converti le suivent, nommés d’après l’original. Un fichier de sous-titres original de même nom suit l’original ; les autres restent.",
         "Le remplacement est refusé si le [contrôle après conversion](#verify.overview) a échoué, si l’original se trouve dans un dossier source protégé ou est de nouveau en file, ou si un autre fichier porte déjà le nouveau nom. Si une étape échoue, les précédentes sont annulées.",
+        "Si le contrôle a échoué pour une raison sans importance (une piste audio plus courte de quelques secondes que la vidéo, par exemple), **Remplacer quand même…** dans les détails de la tâche remplace tout de même l’original ; avec plusieurs tâches sélectionnées, **Remplacer quand même** le fait pour celles dont le contrôle a échoué. Regardez d’abord ce qui a échoué sous **Vérification**. Les détails de la tâche indiquent ensuite qu’elle a été remplacée malgré l’échec du contrôle.",
         "Le dossier des originaux doit être hors des dossiers sources, pour que les dossiers surveillés et les contrôles ne reprennent pas les originaux. Avec Docker, il doit se trouver dans le dossier multimédia monté."
       ],
       "see": [

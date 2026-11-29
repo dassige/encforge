@@ -14,7 +14,7 @@ import { Help } from '../help/Help.jsx';
 import { useDialogs } from './Dialogs.jsx';
 import { t } from '../i18n/index.js';
 import { QueueSubtitlesButton } from '../subtitles/QueueSubtitles.jsx';
-import { ReplaceProgress, canReplace, isQualityJob, replaceItemOf, useReplaceOriginal } from './replaceOriginal.jsx';
+import { ReplaceProgress, canReplace, canReplaceAnyway, isQualityJob, replaceItemOf, useReplaceOriginal } from './replaceOriginal.jsx';
 
 const FILTERS = [
   { key: 'all', labelKey: 'queue.filters.all', match: () => true },
@@ -62,6 +62,8 @@ export function QueuePanel({
   // A converting job cannot be removed: it is left out, and stays picked.
   const removable = chosen.filter((j) => !['running', 'paused'].includes(j.status));
   const replaceable = chosen.filter((j) => canReplace(j, replace));
+  // The check after conversion failed: replaced only when asked for on purpose ("Replace anyway").
+  const replaceableAnyway = chosen.filter((j) => canReplaceAnyway(j, replace));
   // Failed or cancelled: back in the queue together (like Retry on one job).
   const retryable = chosen.filter((j) => ['failed', 'cancelled'].includes(j.status) && !j.replaced);
   // Converted files that can be moved or deleted (the server checks the rest): not once one
@@ -119,6 +121,10 @@ export function QueuePanel({
 
   async function replaceChecked() {
     if (await replaceOriginals(replaceable)) setChecked(new Set());
+  }
+
+  async function replaceCheckedAnyway() {
+    if (await replaceOriginals(replaceableAnyway, { ignoreCheck: true })) setChecked(new Set());
   }
 
   async function moveOutputsTo(dest) {
@@ -293,6 +299,11 @@ export function QueuePanel({
             {replaceable.length > 0 && (
               <button className="btn ghost small" title={t('queue.replaceAllTitle')} onClick={replaceChecked}>
                 <Replace size={14} /> {t('queue.replaceAll', { count: replaceable.length })}
+              </button>
+            )}
+            {replaceableAnyway.length > 0 && (
+              <button className="btn ghost small" title={t('queue.replaceAnywayTitle')} onClick={replaceCheckedAnyway}>
+                <Replace size={14} /> {t('queue.replaceAnyway', { count: replaceableAnyway.length })}
               </button>
             )}
             {withOutput.length > 0 && (

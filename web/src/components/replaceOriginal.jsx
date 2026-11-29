@@ -22,10 +22,17 @@ export function replaceItemOf(replace, jobId) {
 
 const inProgress = (item) => item && ['waiting', 'replacing'].includes(item.status);
 
-/** Whether the original can be replaced now (the server checks again, and more). */
-export const canReplace = (job, replace = null) =>
-  isQualityJob(job) && job.status === 'done' && !job.replaced && !['error', 'running'].includes(job.verifyStatus)
+/**
+ * Whether the original can be replaced now (the server checks again, and more). ignoreCheck: also
+ * when the check after conversion failed ("Replace anyway").
+ */
+export const canReplace = (job, replace = null, { ignoreCheck = false } = {}) =>
+  isQualityJob(job) && job.status === 'done' && !job.replaced && job.verifyStatus !== 'running'
+  && (ignoreCheck || job.verifyStatus !== 'error')
   && !inProgress(replaceItemOf(replace, job.id));
+
+/** Converted, but the check failed: only "Replace anyway" replaces its original. */
+export const canReplaceAnyway = (job, replace = null) => job.verifyStatus === 'error' && canReplace(job, replace, { ignoreCheck: true });
 
 /** Where the converted file will go: the original's folder and name, the converted file's extension. */
 export function replacedName(job) {
@@ -168,16 +175,18 @@ const rememberKeep = (v) => {
 };
 
 /**
- * Returns replace(jobs): asks whether to keep or delete the originals, and whether to move or
- * copy the converted files, then hands them to the server, which replaces them in the
- * background. Resolves to the number handed over.
+ * Returns replace(jobs, { ignoreCheck }): asks whether to keep or delete the originals, and whether
+ * to move or copy the converted files, then hands them to the server, which replaces them in the
+ * background. ignoreCheck: also the ones whose check after conversion failed (the dialog says so).
+ * Resolves to the number handed over.
  */
 export function useReplaceOriginal({ settings, run, replace = null }) {
   const dialogs = useDialogs();
   return useCallback(
-    async (jobs) => {
-      const list = jobs.filter((j) => canReplace(j, replace));
+    async (jobs, { ignoreCheck = false } = {}) => {
+      const list = jobs.filter((j) => canReplace(j, replace, { ignoreCheck }));
       if (!list.length) return 0;
+      const checkFailed = list.filter((j) => j.verifyStatus === 'error').length;
       const folder = settings?.replaceBackupFolder || '';
       const one = list.length === 1 ? list[0] : null;
       // Read when a button is pressed (the dialog's message is not re-rendered).
@@ -207,6 +216,7 @@ export function useReplaceOriginal({ settings, run, replace = null }) {
                 <span className="set-hint">{t('job.replace.keepConvertedHint')}</span>
               </span>
             </label>
+            {checkFailed > 0 && <p className="warn-text">{t('job.replace.checkFailedWarning', { count: checkFailed })}</p>}
             {list.some((j) => j.verifyStatus === 'warning') && <p className="warn-text">{t('job.replace.warnings')}</p>}
             <p className="muted small">{t('job.replace.background')}</p>
           </>
@@ -219,7 +229,7 @@ export function useReplaceOriginal({ settings, run, replace = null }) {
       });
       if (!choice) return 0;
       rememberKeep(opts.keepConverted);
-      const r = await run(() => api.startReplace(list.map((j) => j.id), choice === 'keep', opts.keepConverted));
+      const r = await run(() => api.startReplace(list.map((j) => j.id), choice === 'keep', opts.keepConverted, ignoreCheck));
       return r ? list.length : 0;
     },
     [dialogs, run, replace, settings?.replaceBackupFolder],

@@ -1067,6 +1067,7 @@
         "- **Mantieni l’originale**: viene spostato nella cartella per gli originali sostituiti scelta in [Impostazioni → Controllo qualità](#settings.quality), con lo stesso percorso che aveva nella cartella sorgente. **Elimina l’originale**: va perso definitivamente. Senza quella cartella, gli originali possono solo essere eliminati.",
         "- I file di sottotitoli copiati accanto al file convertito lo seguono, con il nome dell’originale. Un file di sottotitoli originale con lo stesso nome segue l’originale; gli altri restano.",
         "La sostituzione viene rifiutata se il [controllo dopo la conversione](#verify.overview) è fallito, se l’originale è in una cartella sorgente protetta o di nuovo in coda, o se un altro file ha già il nuovo nome. Se un passaggio fallisce, quelli precedenti vengono annullati.",
+        "Se il controllo è fallito per un motivo che non conta (per esempio una traccia audio più corta di qualche secondo rispetto al video), **Sostituisci comunque…** nei dettagli del lavoro sostituisce lo stesso l’originale; con più lavori selezionati, **Sostituisci comunque** lo fa per quelli il cui controllo è fallito. Guarda prima cosa è fallito sotto **Verifica**. I dettagli del lavoro indicano poi che è stato sostituito nonostante il controllo fallito.",
         "La cartella per gli originali deve stare fuori dalle cartelle sorgente, così le cartelle monitorate e i controlli non prendono gli originali. Con Docker deve stare dentro la cartella multimediale montata."
       ],
       "see": [

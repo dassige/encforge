@@ -5,7 +5,7 @@ import { bytes, dateTime, duration, elapsed, fileName, percent, ratio } from '..
 import { Help } from '../help/Help.jsx';
 import { useEscape } from './Modal.jsx';
 import { StatusBadge, VerifyBadge } from './StatusBadge.jsx';
-import { ReplaceBadge, ReplaceRowProgress, canReplace, isQualityJob, replaceItemOf, stepText, useReplaceOriginal } from './replaceOriginal.jsx';
+import { ReplaceBadge, ReplaceRowProgress, canReplace, canReplaceAnyway, isQualityJob, replaceItemOf, stepText, useReplaceOriginal } from './replaceOriginal.jsx';
 import { JobActions } from './JobRow.jsx';
 import { has, t } from '../i18n/index.js';
 import { checkDetail, checkLabel, checkNote, errorText, renameNote } from '../i18n/serverText.js';
@@ -98,6 +98,7 @@ function ReplaceSection({ job, settings, run, replaceState }) {
           <Row label={t('job.replace.originalLabel')}>
             {r.backup ? <code className="path">{r.backup}</code> : <span className="muted">{t('job.replace.deleted')}</span>}
           </Row>
+          {r.checkFailed && <p className="warn-text">{t('job.replace.replacedCheckFailed')}</p>}
           {r.warnings?.map((w) => <p key={w} className="warn-text">{w}</p>)}
         </>
       ) : item?.status === 'waiting' ? (
@@ -110,7 +111,20 @@ function ReplaceSection({ job, settings, run, replaceState }) {
       ) : job.status !== 'done' ? (
         <p className="muted small">{t('job.replace.later')}</p>
       ) : job.verifyStatus === 'error' ? (
-        <p className="warn-text">{t('job.replace.checkFailed')}</p>
+        <>
+          {item?.status === 'failed' && <p className="text-bad small">{errorText({ message: item.error, code: item.code })}</p>}
+          <p className="warn-text">{t('job.replace.checkFailed')}</p>
+          <span>
+            <button
+              className="btn small"
+              title={t('job.replace.anywayTitle')}
+              onClick={() => replace([job], { ignoreCheck: true })}
+              disabled={!canReplaceAnyway(job, replaceState)}
+            >
+              <Replace size={14} /> {t('job.replace.anyway')}
+            </button>
+          </span>
+        </>
       ) : job.verifyStatus === 'running' ? (
         <p className="muted small">{t('job.replace.checking')}</p>
       ) : (

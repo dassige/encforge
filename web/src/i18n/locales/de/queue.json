@@ -75,6 +75,8 @@
   "retrySelectedDone_other": "{count} Aufträge wieder eingereiht",
   "replaceAll": "Originale ersetzen ({count})",
   "replaceAllTitle": "Die Originale der ausgewählten konvertierten Dateien ersetzen",
+  "replaceAnyway": "Trotzdem ersetzen ({count})",
+  "replaceAnywayTitle": "Die Originale der ausgewählten konvertierten Dateien ersetzen, deren Prüfung fehlgeschlagen ist (nachdem Sie nachgesehen haben, was fehlgeschlagen ist)",
   "moveOutputs": "Verschieben ({count})",
   "moveOutputsTitle": "Die konvertierten Dateien der ausgewählten Aufträge in einen anderen Ordner verschieben (fragt vorher); die Aufträge folgen ihnen",
   "moveOutputsTo_one": "{count} konvertierte Datei verschieben nach…",

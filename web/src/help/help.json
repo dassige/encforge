@@ -1067,6 +1067,7 @@
         "- **Keep the original**: it is moved to the folder for replaced originals chosen in [Settings → Quality check](#settings.quality), under the same path as in its sources folder. **Delete the original**: it is gone for good. Without that folder, originals can only be deleted.",
         "- Subtitle files copied next to the converted file go with it, named after the original. An original subtitle file with the same name goes with the original; the other ones stay.",
         "Replacing is refused when the [check after conversion](#verify.overview) failed, the original is in a protected sources folder or queued again, or another file already has the new name. If a step fails, the steps before it are undone.",
+        "When the check failed for a reason that does not matter (an audio track a few seconds shorter than the video, say), **Replace anyway…** in the job’s details replaces the original all the same; with several selected, **Replace anyway** does the ones whose check failed. Look at what failed under **Check** first. The job’s details then say it was replaced although its check failed.",
         "The folder for originals must be outside the sources folders, so watch folders and checks don’t pick the originals up. With Docker it must be inside the mounted media folder."
       ],
       "see": [

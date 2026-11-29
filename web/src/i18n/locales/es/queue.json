@@ -75,6 +75,8 @@
   "retrySelectedDone_other": "{count} trabajos vueltos a poner en cola",
   "replaceAll": "Reemplazar originales ({count})",
   "replaceAllTitle": "Reemplazar los originales de los archivos convertidos seleccionados",
+  "replaceAnyway": "Reemplazar de todos modos ({count})",
+  "replaceAnywayTitle": "Reemplazar los originales de los archivos convertidos seleccionados cuya comprobación falló (tras mirar qué falló)",
   "moveOutputs": "Mover ({count})",
   "moveOutputsTitle": "Mover los archivos convertidos de los trabajos seleccionados a otra carpeta (pregunta antes); los trabajos los siguen",
   "moveOutputsTo_one": "Mover {count} archivo convertido a…",

@@ -1067,6 +1067,7 @@
         "- **Original behalten**: Es wird in den Ordner für ersetzte Originale verschoben, der unter [Einstellungen → Qualitätsprüfung](#settings.quality) gewählt ist, unter demselben Pfad wie im Quellordner. **Original löschen**: Es ist endgültig weg. Ohne diesen Ordner können Originale nur gelöscht werden.",
         "- Neben die konvertierte Datei kopierte Untertiteldateien gehen mit ihr, benannt nach dem Original. Eine Original-Untertiteldatei mit demselben Namen geht mit dem Original; die anderen bleiben.",
         "Das Ersetzen wird abgelehnt, wenn die [Prüfung nach der Konvertierung](#verify.overview) fehlgeschlagen ist, das Original in einem geschützten Quellordner liegt oder wieder in der Warteschlange ist, oder eine andere Datei schon den neuen Namen hat. Schlägt ein Schritt fehl, werden die vorherigen rückgängig gemacht.",
+        "Ist die Prüfung aus einem unerheblichen Grund fehlgeschlagen (etwa eine Tonspur, die ein paar Sekunden kürzer als das Video ist), ersetzt **Trotzdem ersetzen…** in den Details des Auftrags das Original dennoch; bei mehreren ausgewählten tut es **Trotzdem ersetzen** für die, deren Prüfung fehlgeschlagen ist. Sehen Sie vorher unter **Prüfung** nach, was fehlgeschlagen ist. Die Details des Auftrags vermerken danach, dass er trotz fehlgeschlagener Prüfung ersetzt wurde.",
         "Der Ordner für Originale muss außerhalb der Quellordner liegen, damit überwachte Ordner und Prüfungen die Originale nicht aufgreifen. Mit Docker muss er im eingebundenen Medienordner liegen."
       ],
       "see": [

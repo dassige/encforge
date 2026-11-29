@@ -75,6 +75,8 @@
   "retrySelectedDone_other": "Rimessi in coda {count} lavori",
   "replaceAll": "Sostituisci gli originali ({count})",
   "replaceAllTitle": "Sostituisci gli originali dei file convertiti selezionati",
+  "replaceAnyway": "Sostituisci comunque ({count})",
+  "replaceAnywayTitle": "Sostituisci gli originali dei file convertiti selezionati il cui controllo è fallito (dopo aver guardato cosa è fallito)",
   "moveOutputs": "Sposta ({count})",
   "moveOutputsTitle": "Sposta i file convertiti dei processi selezionati in un’altra cartella (chiede prima); i processi li seguono",
   "moveOutputsTo_one": "Sposta {count} file convertito in…",

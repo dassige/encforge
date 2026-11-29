@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.3.10] - 2026/11/29
+
+- feat: Replace originals anyway when the check after conversion failed
+
+A converted file that failed the check after conversion still
+cannot replace its original by default, but now it can on purpose:
+for example when an audio track is a few seconds shorter than the
+video, which doesn't matter for watching it.
+
+The job's details show "Replace anyway…" next to the failed check,
+and when such files are selected in the queue, "Replace anyway (n)"
+replaces their originals ("Replace originals" still leaves them out).
+The dialog warns how many of them failed the check, and the job's
+details then say it was replaced although its check failed.
+
+Only the failed check is set aside: a check still running, protected
+folders, an original queued again, a name already taken or a missing
+converted file still stop it. API: `ignoreCheck: true` on
+POST /api/jobs/{id}/replace-original and POST /api/replace; the job's
+`replaced.checkFailed` records it. The API docs, the help and the
+labels cover it in every language.
+
 ## [4.3.9] - 2026/11/21
 
 - feat: Move or delete converted files from the queue
