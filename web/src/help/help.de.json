@@ -702,6 +702,7 @@
         "- **Zur Warteschlange hinzufügen** konvertiert die ausgewählten Dateien mit der gewählten Voreinstellung (nur Dateien in einem Quellordner).",
         "- **CSV exportieren** lädt die ausgewählten Dateien (oder alle aufgelisteten) als Tabelle herunter.",
         "- **Erneut prüfen** liest die ausgewählten Dateien noch einmal, nachdem Sie sie korrigiert oder ersetzt haben, und aktualisiert ihre Ergebnisse. Eine im selben Ordner in ein anderes Format konvertierte Datei (film.avi jetzt film.mkv) tritt an die Stelle der alten; andere Dateien, die es nicht mehr gibt, verschwinden aus der Liste. Neue Dateien findet nur eine neue Prüfung.",
+        "- **Entfernen** nimmt die ausgewählten Dateien aus dem gespeicherten Ergebnis, etwa solche, um die Sie sich schon gekümmert haben oder die Sie nicht konvertieren wollen. Die Dateien selbst bleiben unberührt; eine neue Prüfung ihres Ordners findet sie wieder.",
         "Die letzten 20 Ergebnisse werden aufbewahrt; wählen Sie eines unter **Ergebnis**. Eine Prüfung kann laufen, während Dateien konvertiert werden."
       ],
       "see": [

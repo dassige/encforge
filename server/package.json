@@ -1,6 +1,6 @@
 {
   "name": "encforge-server",
-  "version": "4.3.10",
+  "version": "4.3.11",
   "private": true,
   "license": "GPL-2.0-only",
   "type": "module",
@@ -20,6 +20,6 @@
     "fastify": "^5.12.8",
     "nodemailer": "^10.4.0"
   },
-  "versionDate": "2026/11/29 14:45",
-  "git-parentCommit-ID": "dd969079f35136c32eae3f26154d3378f42d4083"
+  "versionDate": "2026/12/02 10:11",
+  "git-parentCommit-ID": "1ed69ff7c69c6e8296baf9d427fa5be8e0db8e82"
 }

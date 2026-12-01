@@ -157,6 +157,7 @@ export const api = {
   qualityScan: (id) => get(`/api/quality/scans/${id}`),
   startQualityScan: (paths) => post('/api/quality/scans', { paths }),
   recheckQuality: (id, paths) => post(`/api/quality/scans/${id}/recheck`, { paths }),
+  removeQualityFiles: (id, paths) => post(`/api/quality/scans/${id}/remove-files`, { paths }),
   cancelQualityScan: (id) => post(`/api/quality/scans/${id}/cancel`),
   removeQualityScan: (id) => request('DELETE', `/api/quality/scans/${id}`),
 

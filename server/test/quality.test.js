@@ -148,6 +148,21 @@ test('re-check reads the chosen files again, follows a changed extension and dro
     assert.equal(scan.results[2].issues.length, 0, 'the converted file replaces the old one');
     assert.equal(scan.total, 3);
     assert.equal(scan.scanned, 3);
+
+    // Taking files out of the results leaves the files alone.
+    await assert.rejects(async () => quality.removeFiles(id, { paths: [path.join(dir, 'elsewhere.mkv')] }), /None of these files/);
+    await assert.rejects(async () => quality.removeFiles(id, { paths: [] }), /at least one/);
+    assert.deepEqual(quality.removeFiles(id, { paths: [files[0], converted] }), { id, removed: 2, count: 1 });
+    const left = quality.get(id);
+    assert.deepEqual(left.results.map((f) => path.basename(f.path)), ['c.mkv']);
+    assert.equal(left.total, 1);
+    assert.equal(left.scanned, 1);
+    assert.equal(left.status, 'done');
+    await fs.access(files[0]);
+    // Not while it is being re-checked.
+    await quality.recheck(id, { paths: [files[2]] });
+    assert.throws(() => quality.removeFiles(id, { paths: [files[2]] }), /running/);
+    await quality.done;
   } finally {
     db.close();
     await fs.rm(dir, { recursive: true, force: true });

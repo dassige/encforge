@@ -537,6 +537,20 @@ export const paths = {
     body: { type: 'object', properties: { paths: pathsProp }, required: ['paths'] },
     response: { 200: { type: 'object', properties: { id: { type: 'integer' }, count: { type: 'integer', description: 'Files that will be read again.' } } }, 400: { $ref: 'Error#' }, 404: { $ref: 'Error#' }, 409: { $ref: 'Error#' } },
   },
+  'POST /api/quality/scans/:id/remove-files': {
+    operationId: 'removeQualityScanFiles',
+    tags: ['Quality'],
+    summary: 'Take files out of a check’s results',
+    description: 'Removes the given files from the saved results of a finished check; the files themselves are not touched (a new check, or a re-check of the folder, finds them again). 400 when none of the paths belongs to the check; 409 while this check is running or being re-checked.',
+    params: idParam,
+    body: { type: 'object', properties: { paths: pathsProp }, required: ['paths'] },
+    response: {
+      200: { type: 'object', properties: { id: { type: 'integer' }, removed: { type: 'integer', description: 'Files taken out.' }, count: { type: 'integer', description: 'Files left in the results.' } } },
+      400: { $ref: 'Error#' },
+      404: { $ref: 'Error#' },
+      409: { $ref: 'Error#' },
+    },
+  },
   'POST /api/quality/scans/:id/cancel': {
     operationId: 'cancelQualityScan',
     tags: ['Quality'],
@@ -599,6 +613,7 @@ export const examples = [
   { method: 'POST', url: '/api/quality/scans', body: { paths: ['/mnt/media/Films'] } },
   { method: 'GET', url: '/api/quality/scans/6' },
   { method: 'POST', url: '/api/quality/scans/6/recheck', body: { paths: ['/mnt/media/Films/a.mkv'] } },
+  { method: 'POST', url: '/api/quality/scans/6/remove-files', body: { paths: ['/mnt/media/Films/a.mkv'] } },
   { method: 'POST', url: '/api/quality/scans/6/cancel', body: {} },
   { method: 'DELETE', url: '/api/quality/scans/6' },
 ];

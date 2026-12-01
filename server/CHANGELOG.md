@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.3.11] - 2026/12/02
+
+- feat: Remove selected files from a saved quality check
+
+Next to "Re-check" and "Add to queue", the Quality page has a
+"Remove (n)" button for the files selected in a saved result. It
+takes them out of that result only: the files themselves are not
+touched, and a new check of their folder finds them again. It asks
+first, and is not available while that check is running or being
+re-checked (the check would write its own list back).
+
+API: POST /api/quality/scans/{id}/remove-files with { paths }
+answers { id, removed, count }; 400 when none of the paths is in the
+check, 409 while it runs. The API docs, the help and the labels cover
+it in every language.
+
 ## [4.3.10] - 2026/11/29
 
 - feat: Replace originals anyway when the check after conversion failed

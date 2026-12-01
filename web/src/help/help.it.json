@@ -702,6 +702,7 @@
         "- **Aggiungi alla coda** converte i file selezionati con la preimpostazione scelta (solo i file in una cartella sorgenti).",
         "- **Esporta CSV** scarica i file selezionati (o tutti quelli elencati) come foglio di calcolo.",
         "- **Ricontrolla** legge di nuovo i file selezionati, dopo che li hai sistemati o sostituiti, e ne aggiorna i risultati. Un file convertito in un altro formato nella stessa cartella (film.avi ora film.mkv) prende il posto di quello vecchio; gli altri file che non esistono più escono dall’elenco. I file nuovi si trovano solo con un nuovo controllo.",
+        "- **Togli** toglie i file selezionati dal risultato salvato, per esempio quelli già sistemati o che non vuoi convertire. I file non vengono toccati; un nuovo controllo della loro cartella li ritrova.",
         "Gli ultimi 20 risultati vengono conservati; scegline uno in **Risultato**. Un controllo può girare mentre i file vengono convertiti."
       ],
       "see": [

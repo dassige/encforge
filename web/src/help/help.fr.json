@@ -702,6 +702,7 @@
         "- **Ajouter à la file** convertit les fichiers sélectionnés avec le préréglage choisi (uniquement les fichiers d'un dossier de sources).",
         "- **Exporter en CSV** télécharge les fichiers sélectionnés (ou tous ceux listés) sous forme de tableur.",
         "- **Revérifier** relit les fichiers sélectionnés, après que vous les avez corrigés ou remplacés, et met à jour leurs résultats. Un fichier converti dans un autre format dans le même dossier (film.avi devenu film.mkv) prend la place de l'ancien ; les autres fichiers qui n'existent plus sortent de la liste. Les nouveaux fichiers ne sont trouvés que par une nouvelle vérification.",
+        "- **Retirer** retire les fichiers sélectionnés du résultat enregistré, par exemple ceux déjà traités ou que vous ne voulez pas convertir. Les fichiers eux-mêmes ne sont pas touchés ; un nouveau contrôle de leur dossier les retrouve.",
         "Les 20 derniers résultats sont conservés ; choisissez-en un dans **Résultat**. Un contrôle peut s'exécuter pendant que des fichiers sont en cours de conversion."
       ],
       "see": [

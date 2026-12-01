@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePaneSwitch } from '../components/PaneSwitch.jsx';
-import { ArrowDown, ArrowUp, Download, Gauge, ListPlus, RefreshCw, Square, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Download, Gauge, ListPlus, ListX, RefreshCw, Square, Trash2 } from 'lucide-react';
 import { api } from '../api.js';
 import { SourceBrowser, browserRoots } from '../components/SourceBrowser.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
@@ -125,6 +125,23 @@ export function QualityView({ settings, scans, tick, changeTick, run, onError, o
   /** Reads the selected files again, after they were fixed, keeping the selection. */
   async function recheck(paths) {
     if (meta && paths.length) await run(() => api.recheckQuality(meta.id, paths));
+  }
+
+  /** Takes the selected files out of this result (the files themselves stay). */
+  async function removeFiles(paths) {
+    if (!meta || !paths.length) return;
+    const ok = await dialogs.confirm({
+      title: t('quality.removeFilesDialogTitle', { count: paths.length }),
+      message: t('quality.removeFilesMessage', { count: paths.length }),
+      confirmLabel: t('common.remove'),
+    });
+    if (!ok) return;
+    const r = await run(() => api.removeQualityFiles(meta.id, paths), (res) => t('quality.removeFilesDone', { count: res.removed }));
+    if (r) {
+      setSelected(new Set());
+      anchor.current = null;
+      load();
+    }
   }
 
   async function remove() {
@@ -418,6 +435,14 @@ export function QualityView({ settings, scans, tick, changeTick, run, onError, o
                 title={selectedRows.length ? t('quality.recheckTitle') : t('quality.recheckNone')}
               >
                 <RefreshCw size={14} /> {selectedRows.length ? t('quality.recheckCount', { count: selectedRows.length }) : t('quality.recheck')}
+              </button>
+              <button
+                className="btn small"
+                disabled={!selectedRows.length || running}
+                onClick={() => removeFiles(selectedRows.map((f) => f.path))}
+                title={!selectedRows.length ? t('quality.removeFilesNone') : running ? t('quality.removeFilesRunning') : t('quality.removeFilesTitle')}
+              >
+                <ListX size={14} /> {selectedRows.length ? t('quality.removeFilesCount', { count: selectedRows.length }) : t('quality.removeFiles')}
               </button>
               <button className="btn small" disabled={!rows.length} onClick={exportCsv} title={t('quality.exportTitle')}>
                 <Download size={14} /> {t('quality.exportCsv')}

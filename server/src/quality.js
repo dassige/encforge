@@ -469,6 +469,30 @@ export class QualityScanner {
     this.active.child?.kill('SIGTERM');
   }
 
+  /**
+   * Takes some files out of a saved check's results (the files themselves are not touched).
+   * Not while that check runs or is being re-checked: it would write its own list back.
+   */
+  removeFiles(id, { paths } = {}) {
+    if (!Array.isArray(paths) || !paths.length) throw badRequest('Choose at least one file');
+    if (this.active?.id === id) throw conflict('This quality check is running; wait for it to finish');
+    const r = this.db.prepare('SELECT status, total, results FROM quality_scans WHERE id = ?').get(id);
+    if (!r) throw notFound(`Quality check ${id} not found`);
+    if (r.status === 'running') throw conflict('This quality check is still running');
+    const drop = new Set(paths);
+    const before = JSON.parse(r.results ?? '[]');
+    const results = before.filter((f) => !drop.has(f.path));
+    const removed = before.length - results.length;
+    if (!removed) throw badRequest('None of these files are in this quality check');
+    this.db
+      .prepare('UPDATE quality_scans SET results = ?, total = ?, scanned = ? WHERE id = ?')
+      .run(JSON.stringify(results), Math.max(0, (r.total ?? 0) - removed), results.length, id);
+    this.log.info(`Quality check ${id}: removed ${removed} file(s) from the results`);
+    this.events.emit('qualityScans');
+    this.events.emit('qualityScan', { id, status: r.status });
+    return { id, removed, count: results.length };
+  }
+
   remove(id) {
     if (this.active?.id === id) throw conflict('Stop the quality check first');
     this.db.prepare('DELETE FROM quality_scans WHERE id = ?').run(id);
