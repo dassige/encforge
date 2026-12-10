@@ -19,7 +19,10 @@ RUN npm ci --omit=dev --no-audit --no-fund
 # HandBrake's QSV patches: every qsv_* encode then fails in the muxer with
 # "non monotonically increasing dts". The upstream build bundles its patched
 # FFmpeg. This stage doesn't depend on the app's source, so Docker caches it
-# and only rebuilds it when HANDBRAKE_VERSION changes (~45-60 min on a 4-thread CPU).
+# and an app update doesn't rebuild it. It is rebuilt (25-60 min on a 4-thread
+# CPU) when HANDBRAKE_VERSION changes, and also when Docker Hub publishes a new
+# ubuntu:26.04 image: `docker compose up --build` looks the tag up on every
+# build, and a new image invalidates every layer built on it.
 # Dolby Vision metadata (libdovi) is left out: it needs a Rust toolchain.
 FROM ubuntu:26.04 AS handbrake
 ARG TARGETARCH

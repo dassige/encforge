@@ -331,7 +331,10 @@ docker compose logs -f        # Ctrl+C to stop following the log
 ```
 
 The first build compiles HandBrake from source, which takes 45–60 minutes on
-a 4-thread CPU. Later builds reuse it and take a minute or two. When the log
+a 4-thread CPU. Later builds usually reuse it and take a minute or two. Every
+few weeks, when Docker Hub publishes a new `ubuntu:26.04` image, the next
+build compiles HandBrake again. The running app keeps working until that
+build finishes. When the log
 shows `Server listening`, open `http://<server-ip>:8095` and go to
 [First steps](#first-steps).
 
