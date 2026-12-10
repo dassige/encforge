@@ -173,6 +173,8 @@
     "keepConverted_one": "Garder aussi le fichier converti dans le dossier cible",
     "keepConverted_other": "Garder aussi les fichiers convertis dans le dossier cible",
     "keepConvertedHint": "Il est copié dans le dossier de l’original au lieu d’être déplacé (plus lent ; occupe deux fois la place).",
-    "alsoAt": "Toujours aussi dans"
+    "alsoAt": "Toujours aussi dans",
+    "removedFolders_one": "Dossier vide supprimé",
+    "removedFolders_other": "Dossiers vides supprimés"
   }
 }

@@ -173,6 +173,8 @@
     "keepConverted_one": "Die konvertierte Datei auch im Zielordner behalten",
     "keepConverted_other": "Die konvertierten Dateien auch im Zielordner behalten",
     "keepConvertedHint": "Sie wird in den Ordner des Originals kopiert statt verschoben (langsamer; belegt den Platz doppelt).",
-    "alsoAt": "Auch noch in"
+    "alsoAt": "Auch noch in",
+    "removedFolders_one": "Leerer Ordner gelöscht",
+    "removedFolders_other": "Leere Ordner gelöscht"
   }
 }

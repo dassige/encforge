@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.3.15] - 2026/12/11
+
+- feat: Remove the converted file's folder when replacing leaves it empty
+
+When a converted file replaces its original and is moved (not kept
+in the target folder too), the folder it was converted into is
+deleted if that leaves it empty. So are the folders above it that
+are left empty, up to the target folder, which itself is never
+deleted. A folder with anything else in it, even a hidden file,
+stays. Folders are only deleted inside the target folder or a
+sources folder that is not protected.
+
+The job's details list the deleted folders under "Replace
+original". The help, the API docs and the labels cover it in every
+language.
+
+API: the job's `replaced` object has a new `removedFolders` array
+(the converted file's own folder first, then the ones above it).
+Jobs replaced before this change don't have it.
+- feat: Remove selected files from a saved quality check
+- feat: Replace originals anyway when the check after conversion failed
+
 ## [4.3.14] - 2026/12/02
 
 - feat: Remove selected files from a saved quality check

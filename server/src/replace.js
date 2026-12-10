@@ -6,7 +6,9 @@
 // Settings → Quality check (same path as under its sources folder), or deleted.
 // Subtitle copies written next to the converted file go with it, renamed after the original;
 // an original subtitle file of the same name goes with the original. The original's other
-// subtitle files stay: they still match the video's name.
+// subtitle files stay: they still match the video's name. When the converted file was moved,
+// the folder it was in goes too if that left it empty (and so do empty folders above it, up to
+// the target or sources folder).
 //
 // Nothing is lost on the way: the converted file is first put next to the original under a
 // hidden name, the original is moved or copied to the originals folder, and only then does the
@@ -360,7 +362,11 @@ export class Replacer {
       }
     }
 
-    const replaced = { at: Date.now(), original, converted, path: dest, backup: backupPath, keptConverted: keepConverted, subtitles, warnings };
+    // 5. The folder the converted file was in, now empty, goes too (and so do the folders above
+    // it that this leaves empty, up to the target or sources folder itself).
+    const removedFolders = keepConverted ? [] : await this.removeEmptyFolders(path.dirname(converted));
+
+    const replaced = { at: Date.now(), original, converted, path: dest, backup: backupPath, keptConverted: keepConverted, subtitles, removedFolders, warnings };
     // Replaced although the check after conversion failed: said in the job's details.
     if (job.verifyStatus === 'error') replaced.checkFailed = true;
     // The job's output: the converted file where it now is (the target folder's copy when it was kept).
@@ -369,6 +375,29 @@ export class Replacer {
     this.queue.emitJob(job.id);
     this.events.emit('files');
     return this.queue.get(job.id);
+  }
+
+  /**
+   * Removes dir when it is empty, then each folder above it that this leaves empty. Only below
+   * the target folder or an unprotected sources folder, never that folder itself; a folder with
+   * anything in it (hidden files too) stays. Returns the folders removed.
+   */
+  async removeEmptyFolders(dir) {
+    const removed = [];
+    const roots = [this.settings.get('targetRoot'), ...this.settings.get('sourceRoots')].filter(Boolean);
+    const root = rootOf(roots, dir);
+    if (!root || this.settings.get('protectedRoots').includes(root)) return removed;
+    for (let d = path.resolve(dir); d !== path.resolve(root) && isInside(root, d); d = path.dirname(d)) {
+      try {
+        // rmdir removes only an empty folder.
+        await fs.rmdir(d);
+      } catch {
+        break;
+      }
+      removed.push(d);
+      this.log?.info(`Removed the empty folder ${d}`);
+    }
+    return removed;
   }
 }
 

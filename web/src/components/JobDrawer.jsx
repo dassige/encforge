@@ -98,6 +98,11 @@ function ReplaceSection({ job, settings, run, replaceState }) {
           <Row label={t('job.replace.originalLabel')}>
             {r.backup ? <code className="path">{r.backup}</code> : <span className="muted">{t('job.replace.deleted')}</span>}
           </Row>
+          {r.removedFolders?.length > 0 && (
+            <Row label={t('job.replace.removedFolders', { count: r.removedFolders.length })}>
+              {r.removedFolders.map((d) => <div key={d}><code className="path">{d}</code></div>)}
+            </Row>
+          )}
           {r.checkFailed && <p className="warn-text">{t('job.replace.replacedCheckFailed')}</p>}
           {r.warnings?.map((w) => <p key={w} className="warn-text">{w}</p>)}
         </>

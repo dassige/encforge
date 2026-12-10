@@ -173,6 +173,8 @@
     "keepConverted_one": "Conservar también el archivo convertido en la carpeta de destino",
     "keepConverted_other": "Conservar también los archivos convertidos en la carpeta de destino",
     "keepConvertedHint": "Se copia a la carpeta del original en lugar de moverse (más lento; ocupa el doble de espacio).",
-    "alsoAt": "También sigue en"
+    "alsoAt": "También sigue en",
+    "removedFolders_one": "Carpeta vacía eliminada",
+    "removedFolders_other": "Carpetas vacías eliminadas"
   }
 }

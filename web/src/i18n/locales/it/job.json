@@ -173,6 +173,8 @@
     "keepConverted_one": "Mantieni il file convertito anche nella cartella di destinazione",
     "keepConverted_other": "Mantieni i file convertiti anche nella cartella di destinazione",
     "keepConvertedHint": "Viene copiato nella cartella dell’originale invece di essere spostato (più lento; occupa il doppio dello spazio).",
-    "alsoAt": "Ancora anche in"
+    "alsoAt": "Ancora anche in",
+    "removedFolders_one": "Cartella vuota eliminata",
+    "removedFolders_other": "Cartelle vuote eliminate"
   }
 }

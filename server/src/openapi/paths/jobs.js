@@ -109,6 +109,7 @@ export const schemas = [
           checkFailed: { type: 'boolean', description: 'Present (true) when it was replaced although the check after conversion failed (`ignoreCheck`).' },
           backup: { type: ['string', 'null'], description: 'Where the original was kept; null: deleted.' },
           subtitles: { type: 'array', items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' }, backup: { type: ['string', 'null'] } } } },
+          removedFolders: { type: 'array', items: { type: 'string' }, description: 'Folders deleted because moving the converted file left them empty: its own folder first, then empty ones above it (never the target or a sources folder itself). Absent on jobs replaced before this was added.' },
           warnings: { type: 'array', items: { type: 'string' }, description: 'Steps after the replacement that failed (e.g. a subtitle copy that could not be moved).' },
         },
       },

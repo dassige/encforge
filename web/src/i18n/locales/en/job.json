@@ -173,6 +173,8 @@
     "keepConverted_one": "Keep the converted file in the target folder too",
     "keepConverted_other": "Keep the converted files in the target folder too",
     "keepConvertedHint": "It is copied to the original’s folder instead of moved (slower; uses the space twice).",
-    "alsoAt": "Also still at"
+    "alsoAt": "Also still at",
+    "removedFolders_one": "Empty folder removed",
+    "removedFolders_other": "Empty folders removed"
   }
 }

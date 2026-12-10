@@ -102,6 +102,42 @@ test('replace: without keeping it, the original is overwritten (same name) or de
   }
 });
 
+test('replace: the converted file’s folder, left empty, is removed (and empty folders above it, not the target folder)', async () => {
+  const t = await setup();
+  try {
+    // Emptied by the move, with an empty parent: both go.
+    const output = path.join(t.out, 'Movies', 'Film (2001)', 'Film (2001).mkv');
+    await fs.writeFile(path.join(t.out, 'Film (2001).en.srt'), 'unrelated');
+    const id = await t.job({ source: path.join(t.src, 'Film.avi'), output });
+    await fs.writeFile(path.join(t.out, 'Movies', 'Film (2001)', 'Film (2001).en.srt'), 'converted en');
+    const job = await t.replacer.replace(id);
+    assert.equal(await t.read(path.join(t.src, 'Film.en.srt')), 'converted en');
+    assert.equal(await t.there(path.join(t.out, 'Movies')), false);
+    assert.deepEqual(job.replaced.removedFolders, [path.join(t.out, 'Movies', 'Film (2001)'), path.join(t.out, 'Movies')]);
+    assert.equal(await t.there(t.out), true, 'the target folder itself stays');
+
+    // A folder with something else in it stays, and so does everything above it.
+    const shared = path.join(t.out, 'Series', 'Season 1');
+    const a = await t.job({ source: path.join(t.src, 'E01.avi'), output: path.join(shared, 'E01.mkv') });
+    await fs.writeFile(path.join(shared, 'E02.mkv'), 'other');
+    assert.deepEqual((await t.replacer.replace(a)).replaced.removedFolders, []);
+    assert.equal(await t.read(path.join(shared, 'E02.mkv')), 'other');
+
+    // Kept in the target folder: nothing to remove.
+    const kept = await t.job({ source: path.join(t.src, 'K.avi'), output: path.join(t.out, 'Kept', 'K.mkv') });
+    assert.deepEqual((await t.replacer.replace(kept, { keepConverted: true })).replaced.removedFolders, []);
+    assert.equal(await t.read(path.join(t.out, 'Kept', 'K.mkv')), 'converted');
+
+    // Directly in the target folder: the target folder is never removed, even when empty.
+    for (const p of await fs.readdir(t.out)) await fs.rm(path.join(t.out, p), { recursive: true });
+    const top = await t.job({ source: path.join(t.src, 'Top.avi'), output: path.join(t.out, 'Top.mkv') });
+    assert.deepEqual((await t.replacer.replace(top)).replaced.removedFolders, []);
+    assert.equal(await t.there(t.out), true);
+  } finally {
+    await t.done();
+  }
+});
+
 test('replace: works between disks (copies), and a backup name in use gets a suffix', async () => {
   const rename = async (from, to) => {
     // As if every folder were its own disk: renames only within a folder.
